@@ -45,4 +45,4 @@ require('code-forensics').configure(
   }
 );
 ```
-Every other configuration or parameter values are necessary or not depending on the analysis task you want to execute. They are described in other pages of this wiki.
+Every other configuration or parameter value is necessary or not depending on the analysis task you want to execute. They are described in other pages of this wiki.
