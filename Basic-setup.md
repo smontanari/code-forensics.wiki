@@ -23,7 +23,7 @@ A `gulpfile.js` is the entry point for any task you want to run in gulp, and it'
 The main module of code-forensics exports a `configure` function that is used to setup everything necessary to execute any code analysis. This function takes two arguments: a _configuration_ object and a _parameters_ object:
 
 
- ```javascript
+```javascript
 require('code-forensics').configure(
   {
     // configuration values
@@ -40,7 +40,7 @@ The minimal information required by code-forensics is the location of the root o
 require('code-forensics').configure(
   {
     repository: {
-      rootPath: "<path-to-the-repo>",
+      rootPath: "<path-to-the-repo>"
     }
   }
 );

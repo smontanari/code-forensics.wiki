@@ -1,13 +1,29 @@
-### Working directories
-code-forensics may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
+## Configuration options
+The table below describes all the possible configuration options. For a more detailed explanation read the following sections.
 
-- **tempDir**: defaults to a directory named 'tmp' in the project folder
-- **outputDir**: defaults to a directory named 'output' in the project folder
+| option name | required | type | default | tasks |
+| ----------- | :------: | :--: | :----- | :---- |
+| **tempDir** | optional | string | './tmp' | all |
+| **outputDir** | optional | string | './output' | all |
+| **repository.rootPath** | mandatory | string | undefined | all |
+| **repository.includePaths** | optional | array | [] | all |
+| **repository.excludePaths** | optional | array | [] | all |
+| **languages** | optional | array | ['javascript'] | complexity analysis tasks |
+| **architecturalBoundaries** | optional | array/object | {} | system analysis tasks |
+| **teamsComposition** | optional | array/object | [] | social analysis tasks |
+| **commitMessagesFilters** | optional | array | [] | commit analysis tasks |
+
+### Working directories
+code-forensics tasks may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
+
+- **tempDir**: optional. path to the temporary folder.
+- **outputDir**: optional. path to the output folder.
 
 example:
 ```javascript
 require('code-forensics').configure(
   {
+    ...
     tempDir: './temp',
     outputDir: './artifacts'
     ...
@@ -22,14 +38,15 @@ The repository configuration options allow you to select which files in your rep
 - **includePaths**: optional. includePaths can be used to restrict the analysis only to some directories/files.
 - **excludePaths**: optional. use excludePaths to exclude some particular files/folders from the analyisis (e.g. media files, local database files and/or binaries).
 
-Both includePaths and excludePaths can be expressed as an array of strings, and each string must be **a path relative to the root of the repository**. Glob expressions are also accepted.
+Both includePaths and excludePaths can be expressed as an array of strings, and each string should be **a path relative to the root of the repository**. _Glob expressions_ are also accepted.
 
-If no includePaths or excludePaths are provided, code-forensics will try and include everything in the repository for analysis.
+If no includePaths or excludePaths are provided, code-forensics will scan every file under the repository root directory for analysis.
 
 example:
 ```javascript
 require('code-forensics').configure(
   {
+    ...
     repository: {
       rootPath: '/some/path-to-the/repo',
       includePaths: [
@@ -53,11 +70,11 @@ require('code-forensics').configure(
 
 
 ### Languages
-The languages options is an array of strings that instructs code-forensics to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
+The languages option instructs code-forensics to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
 
-The **default** value for this property is _javascript_.
+- **languages**: optional. An array of language names. Currently supported languages are _javascript_ and _ruby_.
 
-Other languages currently supported include only _ruby_. I may consider adding other languages if there is a significant demand, although cyclomatic complexity analysis is not the most important feature of code-forensics and there are far better tools out there to do the job.
+Support for other languages can be added, although cyclomatic complexity analysis is not the most important feature of code-forensics and there are far better tools out there to do the job.
 
 Refer to the page about the complexity analysis tasks for more information.
 
@@ -65,6 +82,7 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
+    ...
     languages: ['ruby', 'javascript'],
     ...
   }
@@ -72,13 +90,15 @@ require('code-forensics').configure(
 ```
 
 ### System boundaries
-Some tasks can partition and aggregate the results of the analysis of the system based on which architectural group/layer each file belongs to. This feature can provide valuable insights on how different parts of your system evolve in time.
-The parameter architecturalBoundaries contains the definitions of such layers and which paths in the repository map to each one.
+For some analysis it can be useful to partition and aggregate the results based on which architectural group/layer each code file belongs to. This feature can provide valuable insights on how different parts of your system evolve in time.
+
+- **architecturalBoundaries**: optional. An object containing the definitions of various system boundaries grouped under a logical name, and mapped to the paths in the repository assigned to each layer.
 
 example:
 ```javascript
 require('code-forensics').configure(
   {
+    ...
     architecturalBoundaries: {
       'code-test': [
         { name: 'Code', paths: ['app', 'lib', 'frontend'] },
@@ -90,6 +110,65 @@ require('code-forensics').configure(
         { name: 'Services', paths: ['app/services', 'lib'] },
         { name: 'Views', paths: ['app/views', 'app/assets'] }
       ]
+    }
+    ...
+  }
+);
+```
+
+### Developers and Teams
+A number of analysis are aimed at identifying the coupling between code and developers (ownership) or the dependencies (communication links) between developers working on the same code.
+
+In code-forensics it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
+
+- **teamsComposition**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
+
+example of simple definitions of authors:
+```javascript
+require('code-forensics').configure(
+  {
+    ...
+    teamsComposition: [
+      ['Owen Chapman'], ['Katherine Piper', 'kpiper'], ['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']
+    ]
+  }
+  );
+```
+
+example of teams definitions:
+```javascript
+require('code-forensics').configure(
+  {
+    ...
+    teamsComposition: {
+      'Team Red': [['Owen Chapman'], ['Katherine Piper', 'kpiper']],
+      'Team Blue': [['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']]
+    }
+  }
+);
+```
+
+
+### Commit messages
+When analysing revision messages it's often useful to filter out words or expressions that are part of the common language and not relevant to understand the key concept behind a code commit.
+
+- **commitMessagesFilters**: optional. An array of expressions that evaluate whether the current word is to be filtered out or not. Each array item can be:
+  - a string (the exact word is not captured)
+  - a regular expression. The word is not captured if the regular expression matches.
+  - a function. The word is not captured if the function returns true;
+
+example:
+```javascript
+require('code-forensics').configure(
+  {
+    ...
+    commitMessagesFilters: [
+      /^Merge pull request/,
+      /^Merge branch/,
+      /\d+/,
+      'and', 'the', 'for', 'from', 'with', 'not', 'has', 'when', 'where',
+      function(word) { return word.length <= 2; }
+    ]
     ...
   }
 );
