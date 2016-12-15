@@ -1,5 +1,3 @@
-# Configuration
-
 ### Working directories
 code-forensics may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
 
