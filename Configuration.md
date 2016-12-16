@@ -1,17 +1,18 @@
 ## Configuration options
-The table below describes all the possible configuration options. For a more detailed explanation read the following sections.
+The table below describes all the possible configuration options. The following sections provide a more detailed explanation.
 
 | option name | required | type | default | tasks |
 | ----------- | :------: | :--: | :----- | :---- |
 | **tempDir** | optional | string | './tmp' | all |
 | **outputDir** | optional | string | './output' | all |
+| **dateFormat** | optional | string | 'YYYY-MM-DD' | all analysis requiring a date interval |
 | **repository.rootPath** | mandatory | string | undefined | all |
 | **repository.includePaths** | optional | array | [] | all |
 | **repository.excludePaths** | optional | array | [] | all |
-| **languages** | optional | array | ['javascript'] | complexity analysis tasks |
-| **architecturalBoundaries** | optional | array/object | {} | system analysis tasks |
-| **teamsComposition** | optional | array/object | [] | social analysis tasks |
-| **commitMessagesFilters** | optional | array | [] | commit analysis tasks |
+| **languages** | optional | array | ['javascript'] | complexity analysis |
+| **architecturalBoundaries** | optional | array/object | {} | system analysis |
+| **teamsComposition** | optional | array/object | [] | social analysis |
+| **commitMessagesFilters** | optional | array | [] | commit analysis |
 
 ### Working directories
 code-forensics tasks may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
@@ -23,10 +24,10 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     tempDir: './temp',
     outputDir: './artifacts'
-    ...
+    // other options
   }
 );
 ```
@@ -46,7 +47,7 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     repository: {
       rootPath: '/some/path-to-the/repo',
       includePaths: [
@@ -63,7 +64,7 @@ require('code-forensics').configure(
         '**/+(*.jpg|*.png|*.gif)'
       ]
     }
-    ...
+    // other options
   }
 );
 ```
@@ -82,9 +83,9 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     languages: ['ruby', 'javascript'],
-    ...
+    // other options
   }
 );
 ```
@@ -98,7 +99,7 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     architecturalBoundaries: {
       'code-test': [
         { name: 'Code', paths: ['app', 'lib', 'frontend'] },
@@ -111,7 +112,7 @@ require('code-forensics').configure(
         { name: 'Views', paths: ['app/views', 'app/assets'] }
       ]
     }
-    ...
+    // other options
   }
 );
 ```
@@ -123,27 +124,29 @@ In code-forensics it's possible to consolidate repository usernames and their  a
 
 - **teamsComposition**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
 
-example of simple definitions of authors:
+example - authors configuration:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     teamsComposition: [
       ['Owen Chapman'], ['Katherine Piper', 'kpiper'], ['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']
     ]
+    // other options
   }
   );
 ```
 
-example of teams definitions:
+example - teams configuration:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     teamsComposition: {
       'Team Red': [['Owen Chapman'], ['Katherine Piper', 'kpiper']],
       'Team Blue': [['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']]
     }
+    // other options
   }
 );
 ```
@@ -161,7 +164,7 @@ example:
 ```javascript
 require('code-forensics').configure(
   {
-    ...
+    // other options
     commitMessagesFilters: [
       /^Merge pull request/,
       /^Merge branch/,
@@ -169,7 +172,7 @@ require('code-forensics').configure(
       'and', 'the', 'for', 'from', 'with', 'not', 'has', 'when', 'where',
       function(word) { return word.length <= 2; }
     ]
-    ...
+    // other options
   }
 );
 ```

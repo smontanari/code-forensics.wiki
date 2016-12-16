@@ -26,7 +26,7 @@ The main module of code-forensics exports a `configure` function that is used to
 ```javascript
 require('code-forensics').configure(
   {
-    // configuration values
+    // configuration options
   },
   {
     // parameters values
