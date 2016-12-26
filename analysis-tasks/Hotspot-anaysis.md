@@ -19,13 +19,13 @@ This visualisation can be used to identify potential ***hotspots*** in the syste
 
 Below are some sample hotspot diagrams from a popular ruby on rails codebase ([**Diaspora**](https://github.com/diaspora/diaspora)):
 
-![Hotspot diagram - sloc](images/hotspot1.jpg)
+![Hotspot diagram - sloc](images/hotspot1.jpg "Hotspot analysis diagram - sloc metric")
 
 The visualisation also offers some filtering features:
 - A filter on the main metric value to show only the nodes/files with a certain size or complexity.
 - A filter on the churn level to show only the files with a level of churn above a certain value.
-![Hotspot diagram - complexity filter](images/hotspot2.jpg)
+![Hotspot diagram - complexity filter](images/hotspot2.jpg "Hotspot analysis diagram - complexity metric filter")
 
 When moving the mouse pointer over a leaf node a tooltip is shown to display the details of the file and its metric values.
 
-![Hotspot diagram - tooltip](images/hotspot3.jpg)
+![Hotspot diagram - tooltip](images/hotspot3.jpg "Hotspot analysis diagram - node tooltip")
