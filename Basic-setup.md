@@ -1,7 +1,7 @@
 ## 1. Install code-forensics and its dependencies
 **code-forensics** is installed as a Node.js package, and can be run through **gulp**, another nodejs module. Practically, under the hood, code-forensics defines a set of tasks that can be imported and executed by gulp.
 
-_It is strongly advised to install code-forensics as a local module, to avoid dependencies conflicts with other global packages that could lead to other problems_.
+_It is strongly advised to install code-forensics as a local module, to avoid dependencies conflicts with other global packages that could lead to other issues_.
 
 `$ npm install code-forensics`
 
@@ -45,4 +45,4 @@ require('code-forensics').configure(
   }
 );
 ```
-Every other configuration or parameter value is necessary or not depending on the analysis task you want to execute. They are described in other pages of this wiki.
+Every other configuration or parameter value is necessary or not depending on the analysis task you want to execute. They are described in other sections of this wiki.

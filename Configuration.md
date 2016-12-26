@@ -11,8 +11,8 @@ The table below describes all the possible configuration options. The following 
 | **repository.excludePaths** | optional | array | [] | all |
 | **languages** | optional | array | ['javascript'] | complexity analysis |
 | **architecturalBoundaries** | optional | array/object | {} | system analysis |
-| **teamsComposition** | optional | array/object | [] | social analysis |
-| **commitMessagesFilters** | optional | array | [] | commit analysis |
+| **contributors** | optional | array/object | [] | social analysis |
+| **commitMessageFilters** | optional | array | [] | commit analysis |
 
 ### Working directories
 code-forensics tasks may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
@@ -122,14 +122,14 @@ A number of analysis are aimed at identifying the coupling between code and deve
 
 In code-forensics it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
 
-- **teamsComposition**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
+- **contributors**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
 
 example - authors configuration:
 ```javascript
 require('code-forensics').configure(
   {
     // other options
-    teamsComposition: [
+    contributors: [
       ['Owen Chapman'], ['Katherine Piper', 'kpiper'], ['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']
     ]
     // other options
@@ -142,7 +142,7 @@ example - teams configuration:
 require('code-forensics').configure(
   {
     // other options
-    teamsComposition: {
+    contributors: {
       'Team Red': [['Owen Chapman'], ['Katherine Piper', 'kpiper']],
       'Team Blue': [['Jane May', 'jane', 'jmm'], ['William Mackay'], ['Diane Knox', 'the_knox']]
     }
@@ -155,7 +155,7 @@ require('code-forensics').configure(
 ### Commit messages
 When analysing revision messages it's often useful to filter out words or expressions that are part of the common language and not relevant to understand the key concept behind a code commit.
 
-- **commitMessagesFilters**: optional. An array of expressions that evaluate whether the current word is to be filtered out or not. Each array item can be:
+- **commitMessageFilters**: optional. An array of expressions that evaluate whether the current word is to be filtered out or not. Each array item can be:
   - a string (the exact word is not captured)
   - a regular expression. The word is not captured if the regular expression matches.
   - a function. The word is not captured if the function returns true;
@@ -165,7 +165,7 @@ example:
 require('code-forensics').configure(
   {
     // other options
-    commitMessagesFilters: [
+    commitMessageFilters: [
       /^Merge pull request/,
       /^Merge branch/,
       /\d+/,
