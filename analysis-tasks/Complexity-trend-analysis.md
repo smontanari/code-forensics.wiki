@@ -1,0 +1,38 @@
+### Description
+As described in [Hotspot Analysis](./Hotspot-analysis.md), cyclomatic complexity, or even just code size (number of lines), are indicative enough metrics that, together with the learnings that come from codemaat data-mining of the code history, may provide useful insights and could help detecting issues with the code quality.
+
+Often the most interesting and useful part of analysing the quality of a piece of code is not the absolute numbers of the metric, but rather the ability to break down how complexity changes in time and to possibly identify potential growth patterns as well as the reasons behind it.
+
+### Tasks
+#### sloc trend analysis
+This tasks tracks how the number of source lines of code changes with each revision in the given period of time.
+
+##### Usage
+```bash
+$ gulp sloc-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
+```
+
+##### Visualisation
+Metrics trend results are well displayed through simple _line charts_ where the value of a metric is plotted against a time scale. The curve is interpolated over the range of the metric values, and each value point (dot in the diagram) corresponds the metric value at the point in time of each revision of the file.
+
+![Sloc trend diagram](images/cx-trend1.jpg "Sloc trend")
+
+#### complexity trend analysis
+This tasks tracks how the cyclomatic complexity changes with each revision in the given period of time.
+
+##### Usage (ruby)
+```bash
+$ gulp ruby-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
+```
+
+##### Usage(javascript)
+```bash
+$ gulp javascript-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
+```
+
+##### Visualisation
+For these analysis charts an additional _zoom feature_ is available that allows us to stretch the timeline to display a finer level of detail and pin-point a particular revision and date when a particular step change happened:
+
+![Complexity trend diagram](images/cx-trend2.jpg "Complexity trend - zoom in")
+
+When cyclomatic complexity data is available on a per method/function basis the complexity trend analysis shows two additional diagrams displaying the evolution in time of the statistical _mean_ and _standard deviation_ of the distribution of the complexity across the module/class methods/functions.

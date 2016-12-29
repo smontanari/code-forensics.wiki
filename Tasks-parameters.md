@@ -6,19 +6,19 @@ The table below describes all the possible parameters. The following sections pr
 | -------------- | :------ | :---- |
 | **dateFrom** | current date | all analysis requiring a time interval |
 | **dateTo** | current date | all analysis requiring a time interval |
-| **frequency** | undefined | all analysis requiring a time interval |
+| **timeSplit** | undefined | all analysis requiring a time interval |
 | **boundary** | undefined | system analysis |
 | **targetFile** | undefined | complexity trend or temporal coupling analysis |
 | **minWordCount** | 5 | commit analysis |
 | **maxCoupledFiles** | 5 | developer coupling analysis |
 | **taskName** | undefined | help task |
 
-#### Command line parameters vs configured parameters
+#### Command line parameters vs default configured parameters
 Each parameter can be passed through the command line, prefixed by "--".
 
 example:
 ```bash
-$ gulp system-evolution-analysis --dateFrom 2015-01-01 --dateTo 2015-06-30 --frequency monthly
+$ gulp system-evolution-analysis --dateFrom=2015-01-01 --dateTo=2015-06-30 --timeSplit=eom
 ```
 
 Parameters can also be configured in the `gulpfile.js`. This could be useful if you find yourself needing to pass the same parameter values to various tasks over and over again.
@@ -36,6 +36,9 @@ require('code-forensics').configure(
 );
 ```
 
+##### Order of evaluation of parameters
+* Parameters values configured in the `gulpfile.js` override the program default parameters.
+* Parameters passed through the command line override any other value.
 
 ### Date/Time interval of analysis
 Most analysis work on version control information, and we can change the portions of the log history that we want to investigate by defining a particular time interval.
@@ -46,25 +49,33 @@ Most analysis work on version control information, and we can change the portion
 Since both parameters default to the current date, it is common to only have to define the start date of the analysis.
 
 #### Time periods
-A few analysis allow you to split the results for several time periods across the same overall interval.
+Some analysis allow you to optionally aggregate/capture the results in separate time periods across the same overall interval.
 
-- **frequency**: defines the duration of each time period. Possible values are:
+- **timeSplit**: defines the logic to split the time interval. Possible values are:
+  - _Custom time split_
 
-  | short | long |
-  | ----- | ---- |
-  | 1d | daily |
-  | 1w | weekly |
-  | 2w | fortnightly |
-  | 1m | monthly |
-  | 2m | bimestrial |
-  | 3m | trimestrial |
-  | 6m | semiannual |
-  | 1y | yearly |
+  | Value | Effect |
+  | :----- | :---- |
+  | 1d, 2d, 3d etc. | Split the time interval in periods of n days starting from the initial date |
+  | 1w, 2w, 3w etc. | Split the time interval in periods of n weeks starting from the initial date |
+  | 1m, 2m, 3m etc. | Split the time interval in periods of n months starting from the initial date |
+  | 1q, 2q, 3q etc. | Split the time interval in periods of n quarters starting from the initial date |
+  | 1y, 2y, 3y etc. | Split the time interval in periods of n years starting from the initial date |
 
-  If no frequency is defined the entire time interval is considered as one time period.
+  - _End of period time split_
+
+  | Value | Effect |
+  | :----- | :---- |
+  | eod | End of Day - same effect as "1d" |
+  | eow | End of Week - split the time interval at the end of each week (Sundays) |
+  | eom | End of Month - split the time interval at the end of each month |
+  | eoq | End of Quarter - split the time interval at the end of each quarter (Mar 31, Jun 30, Sep 30, Dec 31) |
+  | eoy | End of Year - split the time interval at the end of each year (Dec 31) |
+
+  If no timeSplit is defined the entire time interval is considered as one single time period.
 
 ### Architectural boundary
-This parameter identifies which of the configured boundaries to use for the analysis. See the [configuration](Configuration) for more details.
+This parameter identifies which of the configured boundaries to use for the analysis. See [Configuration](Configuration) for more details.
 
 - **boundary**: any of the logical names defined in the architecturalBoundaries configuration option.
 

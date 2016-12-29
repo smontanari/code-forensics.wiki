@@ -41,7 +41,7 @@ The repository configuration options allow you to select which files in your rep
 
 Both includePaths and excludePaths can be expressed as an array of strings, and each string should be **a path relative to the root of the repository**. _Glob expressions_ are also accepted.
 
-If no includePaths or excludePaths are provided, code-forensics will scan every file under the repository root directory for analysis.
+If no includePaths or excludePaths are provided, **code-forensics** will scan every file under the repository root directory for analysis.
 
 example:
 ```javascript
@@ -71,11 +71,11 @@ require('code-forensics').configure(
 
 
 ### Languages
-The languages option instructs code-forensics to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
+The languages option instructs **code-forensics** to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
 
 - **languages**: optional. An array of language names. Currently supported languages are _javascript_ and _ruby_.
 
-Support for other languages can be added, although cyclomatic complexity analysis is not the most important feature of code-forensics and there are far better tools out there to do the job.
+Support for other languages can be added, although cyclomatic complexity analysis is not the most important feature of **code-forensics** and there are far better tools out there to do the job.
 
 Refer to the page about the complexity analysis tasks for more information.
 
@@ -120,7 +120,7 @@ require('code-forensics').configure(
 ### Developers and Teams
 A number of analysis are aimed at identifying the coupling between code and developers (ownership) or the dependencies (communication links) between developers working on the same code.
 
-In code-forensics it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
+In **code-forensics** it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
 
 - **contributors**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
 

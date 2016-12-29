@@ -1,7 +1,7 @@
 ## 1. Install code-forensics and its dependencies
-**code-forensics** is installed as a Node.js package, and can be run through **gulp**, another nodejs module. Practically, under the hood, code-forensics defines a set of tasks that can be imported and executed by gulp.
+**code-forensics** is installed as a Node.js package, and can be run through **gulp**, another nodejs module.
 
-_It is strongly advised to install code-forensics as a local module, to avoid dependencies conflicts with other global packages that could lead to other issues_.
+_It is strongly advised to install ***code-forensics*** as a local module, to avoid dependencies conflicts with other global packages that could lead to other issues_.
 
 `$ npm install code-forensics`
 
@@ -18,9 +18,9 @@ Ultimately you should end up with a package.json similar to this:
 ```
 
 ## 2. Create a gulpfile.js
-A `gulpfile.js` is the entry point for any task you want to run in gulp, and it's also the place where you can configure code-forensics.
+A `gulpfile.js` is the entry point for any task you want to run in gulp, and it's also the place where you can configure **code-forensics**.
 
-The main module of code-forensics exports a `configure` function that is used to setup everything necessary to execute any code analysis. This function takes two arguments: a _configuration_ object and a _parameters_ object:
+The main module of **code-forensics** exports a `configure` function that is used to setup everything necessary to execute any code analysis. This function takes two arguments: a _configuration_ object and a _parameters_ object:
 
 
 ```javascript
@@ -29,12 +29,12 @@ require('code-forensics').configure(
     // configuration options
   },
   {
-    // parameters values
+    // default parameters values
   }
 );
 ```
 
-The minimal information required by code-forensics is the location of the root of the repository you want to inspect and analyse the code from:
+The minimal information required by **code-forensics** is the location of the root of the repository you want to inspect and analyse the code from:
 
 ```javascript
 require('code-forensics').configure(
