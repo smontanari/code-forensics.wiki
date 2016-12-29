@@ -27,8 +27,8 @@ Here's an example of a diagram representing the revision trend:
 ![System evolution diagram - revisions](images/sea1.jpg "System evolution - revisions")
 
 The chart for the code churn is very similar. You can play with the filters on the left side of the diagram to show and hide a particular curve or a group of curves:
-![System evolution diagram - churn](images/sea1.jpg "System evolution - churn - filters")
+![System evolution diagram - churn](images/sea2.jpg "System evolution - churn - filters")
 
 On the other hand the coupling between the different architectural layers in time is represented through a _stacked bar chart_:
-![System evolution diagram - coupling](images/sea1.jpg "System evolution - coupling")
+![System evolution diagram - coupling](images/sea3.jpg "System evolution - coupling")
 

@@ -7,15 +7,15 @@ This documentation gives only a brief description of each single analysis perfor
 Here is the list of the analysis available through **code-forensics** and the corresponding section of the book where they are explained in detail:
 
 * **Code analysis**
-  - [**Hotspot analysis**](analysis-tasks/Hotspot-analysis): chapters 3 and 4
-  - [**Complexity trend analysis**](analysis-tasks/Complexity-trend-analysis): chapter 6
-  - [**Coupling analysis**](analysis-tasks/Coupling-analysis) : chapters 7, 8 and 14
-  - [**System analysis**](analysis-tasks/System-analysis): chapters 9, 10 and 14
+  - [**Hotspot analysis**](Hotspot-analysis): chapters 3 and 4
+  - [**Complexity trend analysis**](Complexity-trend-analysis): chapter 6
+  - [**Coupling analysis**](Coupling-analysis) : chapters 7, 8 and 14
+  - [**System analysis**](System-analysis): chapters 9, 10 and 14
 
 * **Social analysis**
-  - [**Commit message analysis**](analysis-tasks/Commit-message-analysis): chapter 11
-  - [**Developer coupling and communication analysis**](analysis-tasks/Developer-coupling-analysis): chapter 12
-  - [**Developer effort distribution analysis**](analysis-tasks/Developer-effort-analysis): chapter 13
+  - [**Commit message analysis**](Commit-message-analysis): chapter 11
+  - [**Developer coupling and communication analysis**](Developer-coupling-analysis): chapter 12
+  - [**Developer effort distribution analysis**](Developer-effort-analysis): chapter 13
 
 Run the following commands to list or get usage information on all the availabe analysis:
 - `$ gulp list-analysis-tasks`: print the list of all the top level analysis tasks
