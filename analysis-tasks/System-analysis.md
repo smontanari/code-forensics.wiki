@@ -18,7 +18,7 @@ The _boundary_ parameter is not mandatory (if not present the results will be ag
 
 The _timSplit_ parameter again determines how to split the time interval into periods of time that are meaningful for the collection of the results.
 
-I suggest you play with the possible values of these parameters in order to understand the effect they have on the analysis and the different learnings you can infer. See [Tasks parameters](Tasks-parameters.md).
+I suggest you play with the possible values of these parameters in order to understand the effect they have on the analysis and the different learnings you can infer. See [Tasks parameters](Tasks-parameters).
 
 ##### Visualisation
 The results from the first two reports are represented through typical _line charts_. It is important to note that the the shorter the chosen time split the more values are plotted in the diagram, therefore the more accurate is the curve interpolation (however this is not necessarily a reason to keep the time split very short).

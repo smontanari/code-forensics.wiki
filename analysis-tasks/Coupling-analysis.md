@@ -1,7 +1,7 @@
 ### Description
 In large codebases with multiple developers one of the most important factors contributing to technical debt are the hidden dependencies between separate subsystems that from a design standpoint were meant to be unrelated. That is even when the design begins with the aim to keep individual modules decoupled, yet implicit couplings may form in time between components of each module due to a number of different reasons. The stronger these couplings grow, the more rigid the design of your system becomes, and the harder it gets to extend its features. Therefore it is important to be able to detect these couplings early on and do something about it before the refactoring work turns into an overwhelming effort.
 
-Coupling between different parts of a system may also manifest itself at a higher architectural level or by affecting communication and expertise dependendencies between different teams and/or developers. This and other aspects of the problem are described in [System Analysis](./System-analysis.md) and [Social Analysis](./Social-analysis.md)
+Coupling between different parts of a system may also manifest itself at a higher architectural level or by affecting communication and expertise dependendencies between different teams and/or developers. This and other aspects of the problem are described in [System Analysis](./System-analysis) and [Social Analysis](./Social-analysis)
 
 ### Tasks
 #### sum of coupling analysis
@@ -26,7 +26,7 @@ This task targets a particular file/module in the codebase and specific time per
 $ gulp temporal-coupling-analysis --targetFile <targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--timeSplit=<timeSplit>]
 ```
 
-The _timeSplit_ parameter is used to split the original time interval of the analysis in periods of known duration (e.g. 2 weeks, one month etc.). For more details refer to [Tasks parameters](Tasks-parameters.md).
+The _timeSplit_ parameter is used to split the original time interval of the analysis in periods of known duration (e.g. 2 weeks, one month etc.). For more details refer to [Tasks parameters](Tasks-parameters).
 
 ##### Visualisation
 The results of the temporal coupling analysis are again displayed through an _enclosure diagram_. The node filled with blue color is the target file/module of the analysis, while the other displayed circles (filled with red) are the coupled files. The darker the color the higher the degree of coupling. The diagram presents different views corresponding to each analysed time period. Switching between the periods/views gives an initial idea of how the coupling of the target module changes in time and what other parts of the codebase are affected.
