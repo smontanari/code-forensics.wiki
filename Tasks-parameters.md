@@ -41,7 +41,7 @@ require('code-forensics').configure(
 * Parameters passed through the command line override any other value.
 
 ### Date/Time interval of analysis
-Most analysis work on version control information, and we can change the portions of the log history that we want to investigate by defining a particular time interval.
+Most analyses work on version control information, and we can change the portions of the log history that we want to investigate by defining a particular time interval.
 
 - **dateFrom**: the earliest date to include repository log entries for the analysis.
 - **dateTo**: the latest date to include repository log entries for the analysis.
@@ -74,15 +74,10 @@ Some analysis allow you to optionally aggregate/capture the results in separate 
 
   If no timeSplit is defined the entire time interval is considered as one single time period.
 
-### Architectural boundary
-This parameter identifies which of the configured boundaries to use for the analysis. See [Configuration](Configuration) for more details.
-
-- **boundary**: any of the logical names defined in the architecturalBoundaries configuration option.
-
-If no boundary is defined the entire codebase is considered as one architectural layer.
-
 ### Other task-specific parameters
-- **targetFile**: a file path relative to the root of the repository. This parameter identifies a particular file/module in the repository to be the subject of the analysis (see the complexity trend analysis tasks).
-- **minWordCount**: the minimum number of occurences of any word to be included into the analysis results (see the commit messages analysis task).
-- **maxCoupledFiles**: the maximum number of files to include in the coupking analysis between two authors (see developer coupling analysis task).
-- **taskName**: the name of a task to request information from (see help task).
+
+- **boundary**: any of the logical names defined in the architecturalBoundaries configuration option. This parameter identifies which of the configured boundaries to use for the analysis. See [Configuration](Configuration) for more details. If no boundary is defined the entire codebase is considered as one architectural layer.
+- **targetFile**: a file path relative to the root of the repository. This parameter identifies a particular file/module in the repository to be the subject of the analysis.
+- **minWordCount**: the minimum number of occurences of any word to be included into the analysis results.
+- **maxCoupledFiles**: the maximum number of files to include in the coupling analysis between two authors.
+- **taskName**: the name of a task to request information from.

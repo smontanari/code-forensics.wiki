@@ -26,7 +26,8 @@ This task targets a particular file/module in the codebase and specific time per
 $ gulp temporal-coupling-analysis --targetFile <targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--timeSplit=<timeSplit>]
 ```
 
-The _timeSplit_ parameter is used to split the original time interval of the analysis in periods of known duration (e.g. 2 weeks, one month etc.). For more details refer to [Tasks parameters](Tasks-parameters).
+* The _targetFile_ parameter identifies the file under investigation. **The path must be relative to the root of the repository and not an absolute path.**.
+* The _timeSplit_ parameter is used to split the original time interval of the analysis in periods of known duration (e.g. 2 weeks, one month etc.). For more details refer to [Tasks parameters](Tasks-parameters).
 
 ##### Visualisation
 The results of the temporal coupling analysis are again displayed through an _enclosure diagram_. The node filled with blue color is the target file/module of the analysis, while the other displayed circles (filled with red) are the coupled files. The darker the color the higher the degree of coupling. The diagram presents different views corresponding to each analysed time period. Switching between the periods/views gives an initial idea of how the coupling of the target module changes in time and what other parts of the codebase are affected.

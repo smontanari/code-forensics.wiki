@@ -5,12 +5,14 @@ Often the most interesting and useful part of analysing the quality of a piece o
 
 ### Tasks
 #### sloc trend analysis
-This tasks tracks how the number of source lines of code changes with each revision in the given period of time.
+This tasks tracks how the number of source lines of code changes with each revision in the given period of time for a given file.
 
 ##### Usage
 ```bash
 $ gulp sloc-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
+
+* The _targetFile_ parameter identifies the file under investigation. **The path must be relative to the root of the repository and not an absolute path.**.
 
 ##### Visualisation
 Metrics trend results are well displayed through simple _line charts_ where the value of a metric is plotted against a time scale. The curve is interpolated over the range of the metric values, and each value point (dot in the diagram) corresponds the metric value at the point in time of each revision of the file.
@@ -29,6 +31,8 @@ $ gulp ruby-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dat
 ```bash
 $ gulp javascript-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
+
+* The _targetFile_ parameter again identifies the file under investigation. **The path must be relative to the root of the repository and not an absolute path.**.
 
 ##### Visualisation
 For these analysis charts an additional _zoom feature_ is available that allows us to stretch the timeline to display a finer level of detail and pin-point a particular revision and date when a particular step change happened:

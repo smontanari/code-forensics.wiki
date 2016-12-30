@@ -5,7 +5,7 @@ The table below describes all the possible configuration options. The following 
 | ----------- | :------: | :--: | :----- | :---- |
 | **tempDir** | optional | string | './tmp' | all |
 | **outputDir** | optional | string | './output' | all |
-| **dateFormat** | optional | string | 'YYYY-MM-DD' | all analysis requiring a date interval |
+| **dateFormat** | optional | string | 'YYYY-MM-DD' | all analyses requiring a date interval |
 | **repository.rootPath** | mandatory | string | undefined | all |
 | **repository.includePaths** | optional | array | [] | all |
 | **repository.excludePaths** | optional | array | [] | all |
@@ -15,7 +15,7 @@ The table below describes all the possible configuration options. The following 
 | **commitMessageFilters** | optional | array | [] | commit analysis |
 
 ### Working directories
-code-forensics tasks may produce intermediate reports to be used later for other analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
+**code-forensics** tasks may produce intermediate reports to be used later for another analysis. Such files will be saved into a _temporary folder_, different from the _output folder_ where the final analysis reports are published.
 
 - **tempDir**: optional. path to the temporary folder.
 - **outputDir**: optional. path to the output folder.
@@ -118,7 +118,7 @@ require('code-forensics').configure(
 ```
 
 ### Developers and Teams
-A number of analysis are aimed at identifying the coupling between code and developers (ownership) or the dependencies (communication links) between developers working on the same code.
+A number of analyses are aimed at identifying the coupling between code and developers (ownership) or the dependencies (communication links) between developers working on the same code.
 
 In **code-forensics** it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
 

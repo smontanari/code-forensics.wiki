@@ -1,0 +1,23 @@
+### Description
+An often neglected piece of information available through the version control history are the commit messages associated with each revision of the codebase. These messages, to a certain extent, describe the reasons behind code changes and can provide useful insights on how the software development process relates to the business processes, both from a technical as well as a social point of view.
+
+### Tasks
+#### commit message analysis
+This task captures the number of occurrences of any word in the all commit messages within a given time frame.
+
+##### Usage
+```bash
+$ gulp commit-message-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--timeSplit=<timeSplit>] [--minWordCount=<minWordCount>]
+```
+
+* The _minWordCount_ parameter can be used to leave out of the report words that don't occur very often.
+* The _timeSplit_ parameter again it's used to split the report for multiple periods of time and observe changes in time of the most frequent words.
+
+##### Visualisation
+Results of this report are displayed through a popular _word cloud_ diagram:
+
+![Word Cloud diagram](images/cma1.jpg "Commit message analysis - word cloud")
+
+A filter feature is available to select words with the most occurencies:
+
+![Word Cloud diagram - filter](images/cma2.jpg "Commit message analysis - occurencies filter")
