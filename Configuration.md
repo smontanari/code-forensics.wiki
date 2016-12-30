@@ -73,11 +73,7 @@ require('code-forensics').configure(
 ### Languages
 The languages option instructs **code-forensics** to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
 
-- **languages**: optional. An array of language names. Currently supported languages are _javascript_ and _ruby_.
-
-Support for other languages can be added, although cyclomatic complexity analysis is not the most important feature of **code-forensics** and there are far better tools out there to do the job.
-
-Refer to the page about the complexity analysis tasks for more information.
+- **languages**: optional. An array of programming language names. Currently the only supported languages are _javascript_ and _ruby_. See [Cyclomatic complexity support](Cyclomatic-complexity-support) for more information.
 
 example:
 ```javascript

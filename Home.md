@@ -14,7 +14,7 @@ Here is the list of the analyses available through **code-forensics** and the co
 
 * **Social analysis**
   - [**Commit message analysis**](Commit-message-analysis): chapter 11
-  - [**Developer coupling and communication analysis**](Developer-coupling-analysis): chapter 12
+  - [**Developer coupling and communication analysis**](Developer-coupling-analysis): chapter 12 and 15
   - [**Developer effort distribution analysis**](Developer-effort-analysis): chapter 13
 
 Run the following commands to list or get usage information on all the availabe analysis:

@@ -13,6 +13,8 @@ $ gulp commit-message-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--ti
 * The _minWordCount_ parameter can be used to leave out of the report words that don't occur very often.
 * The _timeSplit_ parameter again it's used to split the report for multiple periods of time and observe changes in time of the most frequent words.
 
+The **commitMessageFilters** configuration settings also can be an effective method to minimise the noise created by words not very meaningful but with a high occurrency rate (e.g. determiners, conjunctions, prepositions, etc.). See the [Configuration](Configuration) for details and examples.
+
 ##### Visualisation
 Results of this report are displayed through a popular _word cloud_ diagram:
 

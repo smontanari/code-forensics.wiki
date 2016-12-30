@@ -23,11 +23,14 @@ I suggest you play with the possible values of these parameters in order to unde
 The results from the first two reports are represented through typical _line charts_. It is important to note that the the shorter the chosen time split the more values are plotted in the diagram, therefore the more accurate is the curve interpolation (however this is not necessarily a reason to keep the time split very short).
 
 Here's an example of a diagram representing the revision trend:
+
 ![System evolution diagram - revisions](images/sea1.jpg "System evolution - revisions")
 
 The chart for the code churn is very similar. You can play with the filters on the left side of the diagram to show and hide a particular curve or a group of curves:
+
 ![System evolution diagram - churn](images/sea2.jpg "System evolution - churn - filters")
 
 On the other hand the coupling between the different architectural layers in time is represented through a _stacked bar chart_:
+
 ![System evolution diagram - coupling](images/sea3.jpg "System evolution - coupling")
 
