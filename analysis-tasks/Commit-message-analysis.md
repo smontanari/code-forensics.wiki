@@ -18,8 +18,8 @@ The **commitMessageFilters** configuration settings also can be an effective met
 ##### Visualisation
 Results of this report are displayed through a popular _word cloud_ diagram:
 
-![Word Cloud diagram](images/cma1.jpg "Commit message analysis - word cloud")
+[![Word Cloud diagram](images/cma1.jpg "Commit messages - word cloud")](images/cma1.jpg)
 
 A filter feature is available to select words with the most occurencies:
 
-![Word Cloud diagram - filter](images/cma2.jpg "Commit message analysis - occurencies filter")
+[![Word Cloud diagram - filter](images/cma2.jpg "Commit messages - occurencies filter")](images/cma2.jpg)

@@ -19,7 +19,7 @@ $ gulp sloc-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--
 ##### Visualisation
 Metrics trend results are well displayed through simple _line charts_ where the value of a metric is plotted against a time scale. The curve is interpolated over the range of the metric values, and each value point (dot in the diagram) corresponds the metric value at the point in time of each revision of the file.
 
-![Sloc trend diagram](images/cx-trend1.jpg "Sloc trend")
+[![Sloc trend diagram](images/cx-trend1.jpg "Sloc trend")](images/cx-trend1.jpg)
 
 #### complexity trend analysis
 These tasks track how the cyclomatic complexity changes with each revision in the given period of time.
@@ -39,6 +39,6 @@ $ gulp ruby-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dat
 ##### Visualisation
 For these analysis charts an additional _zoom feature_ is available that allows us to stretch the timeline to display a finer level of detail and pin-point a particular revision and date when a particular step change happened:
 
-![Complexity trend diagram](images/cx-trend2.jpg "Complexity trend - zoom in")
+[![Complexity trend diagram](images/cx-trend2.jpg "Complexity trend - zoom in")](images/cx-trend2.jpg)
 
 When cyclomatic complexity data is available on a per method/function basis the complexity trend analysis shows two additional diagrams displaying the evolution in time of the statistical _mean_ and _standard deviation_ of the distribution of the complexity across the module/class methods/functions.
