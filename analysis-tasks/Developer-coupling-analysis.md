@@ -1,5 +1,5 @@
 ### Description
-Dependencies (explicit or implict) formed at code level often reflect in dependencies formed in domain and/or technical knowledge. In other words the coupling between different modules/parts of a codebase infer a certaing degree of coupling between the main developers who write and maintain those modules. The purpose of this analysis is to determine how strong those dependencies may be as well as to help understanding whether they are aligned or not to the organisational structure of our teams.
+Dependencies (explicit or implict) formed at code level often reflect in dependencies formed in domain and/or technical knowledge. In other words the logical coupling between different modules/parts of a codebase may cause a certaing degree of coupling between the main developers who write and maintain those modules. The purpose of this analysis is to determine how strong those dependencies may be as well as to help understanding whether they are aligned or not to the organisational structure of our teams.
 
 ### Tasks
 #### developer-coupling-analysis

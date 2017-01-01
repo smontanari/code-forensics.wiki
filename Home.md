@@ -9,7 +9,7 @@ Here is the list of the analyses available through **code-forensics** and the co
 * **Code analysis**
   - [**Hotspot**](Hotspot-analysis): chapters 3 and 4
   - [**Complexity trend**](Complexity-trend-analysis): chapter 6
-  - [**Coupling**](Coupling-analysis) : chapters 7, 8 and 14
+  - [**Logical Coupling**](Coupling-analysis) : chapters 7, 8 and 14
   - [**System evolution**](System-evolution-analysis): chapters 9, 10 and 14
 
 * **Social analysis**

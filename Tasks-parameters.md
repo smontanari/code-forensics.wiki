@@ -72,7 +72,7 @@ Some analysis allow you to optionally aggregate/capture the results in separate 
   | eoq | End of Quarter - split the time interval at the end of each quarter (Mar 31, Jun 30, Sep 30, Dec 31) |
   | eoy | End of Year - split the time interval at the end of each year (Dec 31) |
 
-  If no timeSplit is defined the entire time interval is considered as one single time period.
+  If no timeSplit is defined the entire time interval is considered as one single temporal period.
 
 ### Other task-specific parameters
 

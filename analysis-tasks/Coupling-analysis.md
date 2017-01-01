@@ -14,12 +14,12 @@ $ gulp sum-of-coupling-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
 
 ##### Visualisation
-The sum of coupling is a simple report ordered by modules with the higher coupling. A file path filter allows to display the results for only a part of the files in the repository.
+The sum of coupling is a simple report ordered by modules with the higher coupling. A file path filter control allows to display the results for only a part of the files in the repository.
 
 [![Sum of coupling diagram](images/tc1.jpg "Sum of coupling")](images/tc1.jpg)
 
 #### temporal coupling analysis
-This task targets a particular file/module in the codebase and specific time periods. The resulting report is a list of files/modules that are potentially coupled with the original file. The _coupling degree_ between two files is determined based on the number of shared commits within the given period.
+This task targets a particular file/module in the codebase and specific temporal periods. The resulting report is a list of files/modules that are potentially coupled with the original file. The _coupling degree_ between two files is determined based on the number of shared commits within the given period.
 
 ##### Usage
 ```bash
@@ -35,6 +35,6 @@ The results of the temporal coupling analysis are again displayed through an int
 [![Temporal coupling diagram - period 1](images/tc2.jpg "Temporal coupling - period 1")](images/tc2.jpg)
 [![Temporal coupling diagram - period 2](images/tc3.jpg "Temporal coupling - period 2")](images/tc3.jpg)
 
-Hovering over any particular node reveals more details about the coupled entity. In particular the _coupling degree_ is indicative of the strength of the coupling with respect to the other files. Also of interest are churn metrics like added and deleted lines of code: combining the information of how files grow or reduce in size together with how they are coupled can offer important insights on the kind of dependency and whether it represents a serious problem or not.
+Hovering over any particular node reveals more details about the coupled entity. In particular the _coupling degree_ is indicative of the strength of the logical coupling with respect to the other files. Also of interest are _churn metrics_ like added and deleted lines of code: combining the information of how files grow or reduce in size together with how they are coupled can offer important insights on the kind of dependency and whether it represents a serious problem or not.
 
 [![Temporal coupling diagram - details](images/tc4.jpg "Temporal coupling - details")](images/tc4.jpg)

@@ -147,7 +147,6 @@ require('code-forensics').configure(
 );
 ```
 
-
 ### Commit messages
 When analysing revision messages it's often useful to filter out words or expressions that are part of the common language and not relevant to understand the key concept behind a code commit.
 

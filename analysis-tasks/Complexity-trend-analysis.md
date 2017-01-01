@@ -24,12 +24,12 @@ Metrics trend results are well displayed through simple _line charts_ where the 
 #### complexity trend analysis
 These tasks track how the cyclomatic complexity changes with each revision in the given period of time.
 
-##### Usage(javascript)
+##### Usage (JavaScript)
 ```bash
 $ gulp javascript-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
 
-##### Usage (ruby)
+##### Usage (Ruby)
 ```bash
 $ gulp ruby-complexity-trend-analysis --targetFile=<targetFile> [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```

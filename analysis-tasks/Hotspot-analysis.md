@@ -2,7 +2,7 @@
 ### Description
 This analysis combines the level of complexity of each module in the code base with its level of churn (expressed as number of revisions).
 The complexity of a file is measured in a _language-neutral_ way simply by counting the number of lines of code (SLOC).
-However if your code contains files written in a one of the supported programming languages (e.g. javascript) then this analysis provides also an alternative view using the cyclomatic complexity as a more specific metric.
+However if your code contains files written in a one of the supported programming languages (e.g. JavaScript) then this analysis provides also an alternative view using the cyclomatic complexity as a more specific metric.
 
 ### Tasks
 #### hotspot analysis
@@ -21,7 +21,7 @@ The churn for each module is calculated from the number of revisions affecting t
 
 This visualisation can be used to identify potential ***hotspots*** in the system, i.e. parts of the code that may be unstable and in need of refactoring.
 
-Below are some sample hotspot diagrams from a popular ruby on rails codebase ([**Diaspora**](https://github.com/diaspora/diaspora)):
+Below are some sample hotspot diagrams from a popular Ruby on Rails codebase ([**Diaspora**](https://github.com/diaspora/diaspora)):
 
 [![Hotspot diagram - sloc](images/hotspot1.jpg "Hotspot analysis - sloc metric")](images/hotspot1.jpg)
 
