@@ -1,18 +1,18 @@
 ## 1. Install code-forensics and its dependencies
-**code-forensics** is installed as a Node.js package, and can be run through **gulp**, another nodejs module.
+**code-forensics** is installed as a npm package, and can be run through **gulp**, another Node.js module.
 
 _It is strongly advised to install ***code-forensics*** as a local module, to avoid dependencies conflicts with other global packages that could lead to other issues_.
 
 `$ npm install code-forensics`
 
-Alternatively you can create your own nodejs project with `npm init` and then run `npm install -S code-forensics`
+Alternatively you can create your own Node.js project with `npm init` and then run `npm install -S code-forensics`
 Ultimately you should end up with a package.json similar to this:
 
 ```javascript
 {
   "name": "my-awesome-project",
   "dependencies": {
-    "code-forensics": "0.9.3"
+    "code-forensics": "^0.11.0"
   }
 }
 ```
@@ -42,4 +42,5 @@ require('code-forensics').configure(
   }
 );
 ```
-Every other configuration or parameter value is necessary or not depending on the analysis task you want to execute. They are described in other sections of this wiki.
+
+ [Configuration](Configuration) and [Task parameters](Task-Parameters) describe in details all available configuration options or parameters.
