@@ -11,10 +11,10 @@ This task actually executes and combines three separate reports into a single on
 ##### Usage
 
 ```bash
-$ gulp system-evolution-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--timeSplit=<timeSplit>] [--boundary=<boundary>]
+$ gulp system-evolution-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>] [--timeSplit=<timeSplit>] [--layerGroup=<layerGroup>]
 ```
 
-* The _boundary_ parameter is not mandatory (if not present the results will be aggregated for one single layer that is the whole system), however it is very important and you should use it to run different analyses depending how you want to slice your system.
+* The _layerGroup_ parameter is not mandatory (if not present the results will be aggregated for one single layer that is the whole system), however it is very important and you should use it to run different analyses depending how you want to slice your system. See [Configuration](Configuration) on how to define different layer groups.
 * The _timSplit_ parameter again determines how to split the time interval into periods of time that are meaningful for the collection of the results.
 
 I suggest you play with the possible values of these parameters in order to understand the effect they have on the analysis and the different learnings you can infer. See [Tasks parameters](Tasks-parameters).

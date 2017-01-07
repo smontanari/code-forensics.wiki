@@ -7,7 +7,7 @@ The table below describes all the possible parameters. The following sections pr
 | **dateFrom** | current date | all analysis requiring a time interval |
 | **dateTo** | current date | all analysis requiring a time interval |
 | **timeSplit** | undefined | all analysis requiring a time interval |
-| **boundary** | undefined | system analysis |
+| **layerGroup** | undefined | system analysis |
 | **targetFile** | undefined | complexity trend or temporal coupling analysis |
 | **minWordCount** | 5 | commit analysis |
 | **maxCoupledFiles** | 5 | developer coupling analysis |
@@ -76,7 +76,7 @@ Some analysis allow you to optionally aggregate/capture the results in separate 
 
 ### Other task-specific parameters
 
-- **boundary**: any of the logical names defined in the architecturalBoundaries configuration option. This parameter identifies which of the configured boundaries to use for the analysis. See [Configuration](Configuration) for more details. If no boundary is defined the entire codebase is considered as one architectural layer.
+- **layerGroup**: any of the logical names defined in the _layerGroups_ configuration option. This parameter identifies which of the configured groups to use for the analysis. See [Configuration](Configuration) for more details. If no group is defined the entire codebase is considered as one architectural layer.
 - **targetFile**: a file path relative to the root of the repository. This parameter identifies a particular file/module in the repository to be the subject of the analysis.
 - **minWordCount**: the minimum number of occurences of any word to be included into the analysis results.
 - **maxCoupledFiles**: the maximum number of files to include in the coupling analysis between two authors.

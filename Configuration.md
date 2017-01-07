@@ -10,7 +10,7 @@ The table below describes all the possible configuration options. The following 
 | **repository.includePaths** | optional | array | [] | all |
 | **repository.excludePaths** | optional | array | [] | all |
 | **languages** | optional | array | ['javascript'] | complexity analysis |
-| **architecturalBoundaries** | optional | array/object | {} | system analysis |
+| **layerGroups** | optional | array/object | {} | system analysis |
 | **contributors** | optional | array/object | [] | social analysis |
 | **commitMessageFilters** | optional | array | [] | commit analysis |
 
@@ -89,23 +89,28 @@ require('code-forensics').configure(
 ### System boundaries
 For some analysis it can be useful to partition and aggregate the results based on which architectural group/layer each code file belongs to. This feature can provide valuable insights on how different parts of your system evolve in time.
 
-- **architecturalBoundaries**: optional. An object containing the definitions of various system boundaries grouped under a logical name, and mapped to the paths in the repository assigned to each layer.
+- **layerGroups**: optional. An object containing the definitions of the architectural layers of the system grouped by a logical name. The name is descriptive of the way you intend to partition/slice your architectural view.
+
+Each definition contains a list of expressions that identify the files in the repository included in the layer. An expression can be:
+
+- a **string** corresponding to a path in the repository (relative to the repository root folder). If the path corresponds to a folder then all files and subdirectories in that folder will be included. **Note**: _glob expressions are not valid_, if you need to filter in/out specific paths use a regular expression.
+- a **regular expression** that will be matched against every file path used in the analysis.
 
 example:
 ```javascript
 require('code-forensics').configure(
   {
     // other options
-    architecturalBoundaries: {
+    layerGroups: {
       'code-test': [
         { name: 'Code', paths: ['app', 'lib', 'frontend'] },
-        { name: 'Unit Tests', paths: ['spec'] },
+        { name: 'Unit Tests', paths: [/tests\/.*[._]spec\..*/] },
         { name: 'E2E Tests', paths: ['cucumber'] }
       ],
-      'app-layers': [
-        { name: 'Models', paths: ['app/models', 'frontend/models'] },
-        { name: 'Services', paths: ['app/services', 'lib'] },
-        { name: 'Views', paths: ['app/views', 'app/assets'] }
+      'mvc-layers': [
+        { name: 'Models', paths: [/^app\/\.*models/, /^frontend\/\.*models/] },
+        { name: 'Controllers', paths: ['app/controllers'] },
+        { name: 'Views', paths: [/^app\/views\/.+\.html$/, 'app/assets'] }
       ]
     }
     // other options
