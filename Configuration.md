@@ -10,7 +10,7 @@ The table below describes all the possible configuration options. The following 
 | **repository.includePaths** | optional | array | [] | all |
 | **repository.excludePaths** | optional | array | [] | all |
 | **languages** | optional | array | ['javascript'] | complexity analysis |
-| **layerGroups** | optional | array/object | {} | system analysis |
+| **layerGroups** | optional | object | {} | system analysis |
 | **contributors** | optional | array/object | [] | social analysis |
 | **commitMessageFilters** | optional | array | [] | commit analysis |
 
@@ -123,9 +123,9 @@ A number of analyses are aimed at identifying the coupling between code and deve
 
 In **code-forensics** it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
 
-- **contributors**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is defined by another array itself, with the first item representing the main username, followed by its possible aliases.
+- **contributors**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is in turn defined through an array, with the first item representing the main username, followed by its possible aliases.
 
-example - authors configuration:
+example - simple authors configuration (no teams):
 ```javascript
 require('code-forensics').configure(
   {
@@ -138,7 +138,7 @@ require('code-forensics').configure(
   );
 ```
 
-example - teams configuration:
+example - teams and authors configuration:
 ```javascript
 require('code-forensics').configure(
   {
