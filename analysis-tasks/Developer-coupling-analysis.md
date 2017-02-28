@@ -23,7 +23,7 @@ Hovering on a circle will show authors and revisions information as well as the 
 
 [![Developer coupling diagram - entity selection](images/dc2.jpg "Developer coupling - entity selection")](images/dc2.jpg)
 
-Again, hovering on either of the blue circles will show main developer and ownership information. This is how we can find potential couplings between main developers of different modules.
+Again, hovering on either of the blue circles will show main developer and ownership information. This is how we can find possible dependencies between main developers of different modules.
 
 [![Developer coupling diagram - coupled entity](images/dc3.jpg "Developer coupling - coupled entity")](images/dc3.jpg)
 
@@ -33,6 +33,6 @@ The links between developers reflect the fact that, during the period of time of
 
 [![Communication network diagram - identify developer](images/dc4.jpg "Communication network - developer name")](images/dc4.jpg)
 
-Selecting one developer will highlight all his/her links with other developers, and hovering over either of those will show the coupling information.
+Selecting one developer will highlight all his/her links with other developers, and hovering over any of those will show the coupling information.
 
 [![Communication network diagram - coupling info](images/dc5.jpg "Communication network - coupling information")](images/dc5.jpg)
