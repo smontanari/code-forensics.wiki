@@ -3,8 +3,8 @@ This section describes additional, custom settings you can apply to **code-foren
 Such configuration options are expected to be expressed in a **JSON file** named **`.code-forensics`** placed in your project directory, where you installed the npm package. Some can also be passed via the command line as _environment variables_.
 
 #### JavaScript parser options
-If you enabled JavaScript and your codebase is using a not yet standardised ECMAScript features you may run into several  errors when **code-forensics** tries to parse your js files.
-**code-forensics** uses the [_escomplex_](https://github.com/escomplex/escomplex) package to produce cyclomatic complexity reports, which in turn uses [_espree_](https://github.com/eslint/espree) to parse and generate a JavaScript AST (Abstract Syntx Tree).
+If you enabled JavaScript and your codebase is using a not yet standardised ECMAScript features you may run into several errors when **code-forensics** tries to parse your js files.
+**code-forensics** uses the [_escomplex_](https://github.com/escomplex/escomplex) package to produce cyclomatic complexity reports, which in turn uses [_espree_](https://github.com/eslint/espree) to parse and generate a JavaScript AST (Abstract Syntax Tree).
 You can define additional options to be passed to the espree parser, or you can replace espree with another parser and its own options, as long as it generates an [Esprima](http://esprima.org/) equivalent AST.
 
 ##### setup: enable parsing of react _JSX_ files:
@@ -18,7 +18,7 @@ You can define additional options to be passed to the espree parser, or you can 
 ```
 
 #### Code Maat options
-**code-forensics** runs _Code Maat_ as a jar that is bundled within the same npm package. You could instruct **code-foreniscs** to use a different jar file for _Code Maat_ if you wish to build and install it yourself. I should warn you that there is a risk of incompatibility since I may not have tested my code with the version of _Code Maat_ that you intend to use.
+**code-forensics** runs _Code Maat_ as a jar that is bundled within the same npm package. You could instruct **code-forensics** to use a different jar file for _Code Maat_ if you wish to build and install it yourself. I should warn you that there is a risk of incompatibility since I may not have tested my code with the version of _Code Maat_ that you intend to use.
 
 ##### setup: point to a different Code Maat package:
 ```json

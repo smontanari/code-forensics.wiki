@@ -5,7 +5,7 @@ This analysis tracks the ownership model on each file of the codebase, and helps
 
 ### Tasks
 #### developer-effort-analysis
-This tasks measures the developer effort on each file based on the total number of revisions. If team information is available the same data is also aggreagated at team level.
+This tasks measures the developer effort on each file based on the total number of revisions. If team information is available the same data is also aggregated at team level.
 
 ##### Usage
 ```bash
@@ -13,7 +13,7 @@ $ gulp developer-effort-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
 
 #### knowledge-map-analysis
-This tasks derives the developer ownership on each file based on the total number of added lines of code. If team information is available the same data is also aggreagated at team level.
+This tasks derives the developer ownership on each file based on the total number of added lines of code. If team information is available the same data is also aggregated at team level.
 
 ##### Usage
 ```bash
@@ -28,7 +28,7 @@ The developer effort report is displayed by means of a _treemap diagram_, anothe
 [![Developer effort diagram](images/de1.jpg "Developer effort analysis - treemap")](images/de1.jpg)
 [![Developer effort diagram - tiles](images/de2.jpg "Developer effort analysis - leaf tiles")](images/de2.jpg)
 
-The size of each tile is proportional to the total number of revisions of the module/file, however, when the tile represents a single file, its area is split relatively to the number of revisions that each developer/team contributed for. This representation is particulary useful to understand the level of fragmentation of the development effort.
+The size of each tile is proportional to the total number of revisions of the module/file, however, when the tile represents a single file, its area is split relatively to the number of revisions that each developer/team contributed for. This representation is particularly useful to understand the level of fragmentation of the development effort.
 
 [![Developer effort diagram - developer](images/de3.jpg "Developer effort - developer")](images/de3.jpg)
 [![Developer effort diagram - team](images/de4.jpg "Developer effort - team")](images/de4.jpg)
@@ -45,6 +45,6 @@ Using the control on the left side you can put the spotlight on a specific devel
 
 [![Knowledge map diagram - colour filter](images/km3.jpg "Knowledge map - colour filter")](images/km3.jpg)
 
-And again you can adjust the number of visible nodes by on ly showing nodes/files of a certain size:
+And again you can adjust the number of visible nodes by only showing nodes/files of a certain size:
 
 [![Knowledge map diagram - sloc filter](images/km4.jpg "Knowledge map - team and sloc filter")](images/km4.jpg)

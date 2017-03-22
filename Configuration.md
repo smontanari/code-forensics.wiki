@@ -121,7 +121,7 @@ require('code-forensics').configure(
 ### Developers and Teams
 A number of analyses are aimed at identifying the coupling between code and developers (ownership) or the dependencies (communication links) between developers working on the same code.
 
-In **code-forensics** it's possible to consolidate repository usernames and their  aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
+In **code-forensics** it's possible to consolidate repository usernames and their aliases under a unique name, to correctly identify the author of each commit. It is also possible to group authors under a logical name that could represent a particular _team of developers_.
 
 - **contributors**: optional. This property accepts either an array of authors or an object that defines each team and its array of authors. An author is in turn defined through an array, with the first item representing the main username, followed by its possible aliases.
 
