@@ -1,4 +1,4 @@
-Tasks like [complexity trend analysis](Complexity-trend-analysis) or [hotspot analysis](Hotspot-analysis) leverage  cyclomatic complexity information to complement or build their respective analysis reports. Such information is usually obtained by running specific parsers/tools for any particular programming language.
+Tasks like [complexity trend analysis](Complexity-trend-analysis) or [hotspot analysis](Hotspot-analysis) leverage cyclomatic complexity information to complement or build their respective analysis reports. Such information is usually obtained by running specific parsers/tools for any particular programming language.
 
 Those tasks also need be enabled for the desired programming languages via the [_languages_ configuration setting](Configuration).
 

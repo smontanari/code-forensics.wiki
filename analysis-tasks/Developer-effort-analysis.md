@@ -4,7 +4,7 @@ One of the biggest challenges of any scaling an organisation is to find the righ
 This analysis tracks the ownership model on each file of the codebase, and helps you to understand how the overall knowledge is distributed between teams and developers.
 
 ### Tasks
-#### developer-effort-analysis
+#### developer effort analysis
 This tasks measures the developer effort on each file based on the total number of revisions. If team information is available the same data is also aggregated at team level.
 
 ##### Usage
@@ -12,7 +12,7 @@ This tasks measures the developer effort on each file based on the total number 
 $ gulp developer-effort-analysis [--dateFrom=<dateFrom>] [--dateTo=<dateTo>]
 ```
 
-#### knowledge-map-analysis
+#### knowledge map analysis
 This tasks derives the developer ownership on each file based on the total number of added lines of code. If team information is available the same data is also aggregated at team level.
 
 ##### Usage

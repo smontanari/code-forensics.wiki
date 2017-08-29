@@ -2,6 +2,20 @@ This section describes additional, custom settings you can apply to **code-foren
 
 Such configuration options are expected to be expressed in a **JSON file** named **`.code-forensics`** placed in your project directory, where you installed the npm package. Some can also be passed via the command line as _environment variables_.
 
+#### Version control system
+This option configures what type of VCS **code-forensics** expects to use. Two types of VCS are currently supported:
+- `git` (default)
+- `subversion`
+
+The behaviour of code-forensics will change depending on what version control system is in use for a given repository, see [Version control support](Version-control-support) for more information.
+
+##### setup: use subversion instead of git:
+```json
+{
+  "versionControlSystem": "subversion"
+}
+```
+
 #### JavaScript parser options
 If you enabled JavaScript and your codebase is using a not yet standardised ECMAScript features you may run into several errors when **code-forensics** tries to parse your js files.
 **code-forensics** uses the [_escomplex_](https://github.com/escomplex/escomplex) package to produce cyclomatic complexity reports, which in turn uses [_espree_](https://github.com/eslint/espree) to parse and generate a JavaScript AST (Abstract Syntax Tree).
@@ -9,10 +23,12 @@ You can define additional options to be passed to the espree parser, or you can 
 
 ##### setup: enable parsing of react _JSX_ files:
 ```json
-"javascriptParser": {
-  "module": "espree",
-  "options": {
-    "ecmaFeatures": { "jsx": true }
+{
+  "javascriptParser": {
+    "module": "espree",
+    "options": {
+      "ecmaFeatures": { "jsx": true }
+    }
   }
 }
 ```
@@ -22,8 +38,10 @@ You can define additional options to be passed to the espree parser, or you can 
 
 ##### setup: point to a different Code Maat package:
 ```json
-"codeMaat": {
-  "packageFile": "/some/path/to/code-maat-1.0-SNAPSHOT-standalone.jar"
+{
+  "codeMaat": {
+    "packageFile": "/some/path/to/code-maat-1.0-SNAPSHOT-standalone.jar"
+  }
 }
 ```
 
@@ -31,8 +49,10 @@ Although **code-forensics** handles all the interaction with _Code Maat_ for you
 
 ##### setup: pass additional options to Code Maat:
 ```json
-"codeMaat": {
-  "options": { "-i": 5, "-s": 100 }
+{
+  "codeMaat": {
+    "options": { "-i": 5, "-s": 100 }
+  }
 }
 ```
 
@@ -50,18 +70,22 @@ If you're interested in parsing your rack configuration file as part of your cyc
 
 ##### setup: configure a specific mapping for a filename:
 ```json
-"sloc": {
-  "basenameMapping": {
-     "config.ru": "rb"
+{
+  "sloc": {
+    "basenameMapping": {
+       "config.ru": "rb"
+    }
   }
 }
 ```
 
 ##### setup: configure an extension mapping:
 ```json
-"sloc": {
-  "extensionMapping": {
-     ".ru": "rb"
+{
+  "sloc": {
+    "extensionMapping": {
+       ".ru": "rb"
+    }
   }
 }
 ```
