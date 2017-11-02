@@ -1,5 +1,5 @@
 ### Description
-One of the biggest challenges of any scaling an organisation is to find the right balance between the goals of increasing productivity (more people to the same project) and maintaining efficiency (smaller teams and simpler processes), and at the same time ensuring that critical knowledge is not lost when employees leave the company.
+When scaling an organisation, one of the biggest challenges is to find the right balance between the goals of increasing productivity (more people to the same project) and maintaining efficiency (smaller teams and simpler processes), and at the same time ensuring that critical knowledge is not lost when employees leave the company.
 
 This analysis tracks the ownership model on each file of the codebase, and helps you to understand how the overall knowledge is distributed between teams and developers.
 

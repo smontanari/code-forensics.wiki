@@ -19,7 +19,7 @@ The sum of coupling is a simple report ordered by modules with the higher coupli
 [![Sum of coupling diagram](images/tc1.jpg "Sum of coupling")](images/tc1.jpg)
 
 #### temporal coupling analysis
-This task targets a particular file/module in the codebase and specific temporal periods. The resulting report is a list of files/modules that are potentially coupled with the original file. The _coupling degree_ between two files is determined based on the number of shared commits within the given period.
+This task targets a particular file/module in the codebase and specific temporal periods. The resulting report is a list of files/modules that are potentially coupled with the original file. The _coupling degree_ between two files is derived from the number of shared commits within the given period.
 
 ##### Usage
 ```bash
