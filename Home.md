@@ -22,3 +22,5 @@ Run the following commands to list or get usage information on all the available
 `$ gulp list-analysis-tasks`: print the list of all the top level analysis tasks
 
 `$ gulp help --taskName=<task-name>`: display information and usage on a particular task.
+
+This wiki also includes a **[Troubleshooting guide](Troubleshooting)** and a **[Frequently Asked Questions](Faq)**  pages, that I will keep up to date as I collect issues and questions raised by users of **code-forensics**.

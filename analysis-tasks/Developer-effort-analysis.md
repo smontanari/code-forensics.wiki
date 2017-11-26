@@ -33,7 +33,7 @@ The size of each tile is proportional to the total number of revisions of the mo
 [![Developer effort diagram - developer](images/de3.jpg "Developer effort - developer")](images/de3.jpg)
 [![Developer effort diagram - team](images/de4.jpg "Developer effort - team")](images/de4.jpg)
 
-The knowledge map analysis report is presented as an _enclosure diagram_. The interaction is equivalent to the [hotspot diagram](Hotspot-analysis.md), although now the nodes characterising individual files are filled with a colour corresponding to their main developer/team.
+The knowledge map analysis report is presented as an _enclosure diagram_. The interaction is equivalent to the [hotspot diagram](Hotspot-analysis), although now the nodes characterising individual files are filled with a colour corresponding to their main developer/team.
 
 [![Knowledge map diagram](images/km1.jpg "Knowledge map - circles")](images/km1.jpg)
 
