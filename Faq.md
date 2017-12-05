@@ -4,7 +4,7 @@ This page lists common questions and corresponding answers that I pick from vari
 Shortly, no. Most of the content of any report page is generated through `javascript` and `svg`, and even if you used the browser capability to save a page as an html file you would not be able to use any of the dynamic features of the reports, e.g. diagram selection, zooming or filtering.
 
 ### Is there a docker image of code-forensics?
-Running **code-forensics** on docker is a viable option especially if you are working on a Windows based OS. I don't provide a docker image of **code-forensics**, however you may easily build one yourself, if you know docker. Alternatively you can search for a custome made one. For example you check out @jdevoo's own image at [jdevoo/code-forensic](https://hub.docker.com/r/jdevoo/code-forensic/).
+Running **code-forensics** on docker is a viable option, especially if you are working on a Windows based OS. I don't provide a docker image of **code-forensics**, however you may easily build one yourself, if you know docker. Alternatively you can search for a custom made one. For example you check out @jdevoo's own image at [jdevoo/code-forensic](https://hub.docker.com/r/jdevoo/code-forensic/).
 
 ### Why does code-forensics create empty vcs log files?
 This happens when **code-forensics** cannot extract any commit information for the requested time period of the analysis. That could likely be due to the fact that a start date parameter hasn't been specified, in which case **code-forensics** will take the current date as the starting point to fetch the commit log.
@@ -15,12 +15,12 @@ The problem here could likely be that the `timeSplit` parameter hasn't been prov
 ### Why does my report have no data?
 The [Code Maat](https://github.com/adamtornhill/code-maat) program comes with several command line options used to determine the granularity of an analysis. Read its documentation and understand the use of options `-n`, `-m`, `-i`, `-x` and `-s` and how they can significantly change the output of an analysis. **code-forensics** allows you to override the default values for those options either through the command line or through the `.code-forensics` configuration file.
 
-In the particular scenario where a coupling analysis returns no results, you can try and decrease the values for options `-n` and `-m` (that both default to 5), and see if the output changes. Be aware though that those default values have a meaning, i.e. if you lower `-n` and `-m` to the minimum possible value (1) you could be induced to think there are significant couplings between files when in fact the number of those occurrences could be not actually relevant.
+In the particular scenario where a _coupling analysis_ returns no results, you can try and decrease the values for options `-n` and `-m` (both default to 5), and see if the output changes. Be aware though that those default values have a meaning, i.e. if you lower `-n` and `-m` to the minimum possible value (1) you could be induced to think there are significant couplings between files when in fact the number of those occurrences might not actually be relevant.
 
 ### Does code-forensics handle Unicode characters?
 **code-forensics** reads and writes files using UTF-8 by default. If you need to use Unicode in any configuration file I recommend that you explicitly use **JavaScript Unicode escape sequences** to represent any special character.
 
-As an example, configure a list of contributors with special characters in their names, like
+As an example, this is how you could configure a list of contributors with special characters in their names, like
 - Bj&#246;rn &#197;kesson
 - Jos&#233; Eduardo
 - Nguy&#7877;n T&#7845;n D&#361;ng
