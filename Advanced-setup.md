@@ -49,11 +49,9 @@ the babylon parser to enable not yet standardised ECMAScript features.
 
 #### Code Maat options
 
-**code-forensics** runs _Code Maat_ as a jar that is bundled within the same npm
-package. You could instruct **code-forensics** to use a different jar file for
-_Code Maat_ if you wish to build and install it yourself. I should warn you that
-there is a risk of incompatibility since I may not have tested my code with the
-version of _Code Maat_ that you intend to use.
+**code-forensics** can be configured to execute _Code Maat_ in two ways:
+1. The default behaviour is to use the jar that is bundled within the same npm package. _This will require the platform to have a Java runtime installed_. It is also possible to instruct **code-forensics** to use a different jar file for
+_Code Maat_ if you wish to build and install it yourself.
 
 ##### example setup: point to a different Code Maat package
 
@@ -64,6 +62,41 @@ version of _Code Maat_ that you intend to use.
   }
 }
 ```
+2. Alternatively you may configure **code-forensics** to execute _Code Maat_ through **Docker**. This could be a better option if you don't want to install Java and already have docker available in your platform. At the moment there doesn't seem to be an official docker image of code-maat, however [its repo website](https://github.com/adamtornhill/code-maat) provides a Dockerfile and instructions to build your own.
+
+##### example setup: use a pre-built Code Maat docker image
+
+```json
+{
+  "codeMaat": {
+    "docker": {
+      "image": "code-maat-app:latest"
+    }
+  }
+}
+```
+- The `image` property is required.
+- An optional `volume` property is also configurable, which defines how to mount the data folder volume used within the code-maat docker container. **code-forensics** by default will mount the current working directory as a volume into the container, so that it can resolve the log file path to be passed to the code-maat command relative to such location. However, **if the configured _tempDir_ references a path location outside the directory you run code-forensics from**, you should explicitly set the volume property to point to a directory that includes such folder.
+
+##### example setup: use a pre-built Code Maat docker image with custom volume mapping
+
+```json
+{
+  "codeMaat": {
+    "docker": {
+      "image": "code-maat-app:latest",
+      "volume": "<your-tempDir-or-parent-folder>"
+    }
+  }
+}
+```
+
+In summary:
+- with no configuration, **code-forensics** will execute _code-maat_ by running the embedded package with `java`.
+- with a `packageFile` property, **code-forensics** will execute _code-maat_ by running the configured package with `java`.
+- with a `docker` configuration section, **code-forensics** will try to execute _code-maat_ by running the given image with `docker`. This configuration takes priority over any other one.
+
+**Note**: When building a custom _Code Maat_ jar, or docker image, do stick with the same major version as the one used by **code-forensics** in order to minimise risks of incompatibility.
 
 Although **code-forensics** handles all the interaction with _Code Maat_ for
 you, you may still want to be able to pass on some options to further tune your
