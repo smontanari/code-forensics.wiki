@@ -16,11 +16,11 @@ The diagram belows attempts to visualise how the data is processed and transform
 There are two main categories of issues that can arise, let's see how to investigate them.
 
 ### Issues when generating diagram data files
-1. Check the log files generated from the code repository. Those files are located under the configured [*tempDir*](Configuration#Working directories) and are named after the date/time period specified for the analysis.
+1. Check the log files generated from the code repository. Those files are located under the configured [tempDir](Configuration#Working directories) and are named after the date/time period specified for the analysis.
     - Do the log files exist?
     - Inspect the content of the files. Does it represent a valid log form the repository you are analysing?
 
-2. Check the generated diagram data files. Those files are located under the configured [*outputDir*](Configuration#Working directories) in a folder named after a randomly generated `reportId`, which you can identify from the url used to access the diagram visualisation, e.g. `http://localhost:3000/index.html?reportId=<random id>`.
+2. Check the generated diagram data files. Those files are located under the configured [outputDir](Configuration#Working directories) in a folder named after a randomly generated `reportId`, which you can identify from the url used to access the diagram visualisation, e.g. `http://localhost:3000/index.html?reportId=<random id>`.
     - Do the data files exist?
     - Is there a `manifest.json` file?
     - Do the files contain valid json data or is the json an empty data set?
