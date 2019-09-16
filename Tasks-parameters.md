@@ -76,7 +76,7 @@ Some analysis allow you to optionally aggregate/capture the results in separate 
 
 ### Other task-specific parameters
 
-- **layerGroup**: any of the logical names defined in the _layerGroups_ configuration option. This parameter identifies which of the configured groups to use for the analysis. See [Configuration](Configuration) for more details. If no group is defined the entire codebase is considered as one architectural layer.
+- **layerGroup**: any of the logical names defined in the _layerGroups_ configuration option. This parameter identifies which of the configured groups to use for the analysis. See the [System boundaries settings](Configuration#System-boundaries) for more details. If no group is defined the entire codebase is considered as one architectural layer.
 - **targetFile**: a file path relative to the root of the repository. This parameter identifies a particular file/module in the repository to be the subject of the analysis.
 - **minWordCount**: the minimum number of occurences of any word to be included into the analysis results.
 - **maxCoupledFiles**: the maximum number of files to include in the coupling analysis between two authors.

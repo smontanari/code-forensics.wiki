@@ -53,7 +53,7 @@ the babylon parser to enable not yet standardised ECMAScript features.
 1. The default behaviour is to use the jar that is bundled within the same npm package. _This will require the platform to have a Java runtime installed_. It is also possible to instruct **code-forensics** to use a different jar file for
 _Code Maat_ if you wish to build and install it yourself.
 
-##### example setup: point to a different Code Maat package
+##### example setup: point at a different Code Maat package
 
 ```json
 {
@@ -76,7 +76,7 @@ _Code Maat_ if you wish to build and install it yourself.
 }
 ```
 - The `image` property is required.
-- An optional `volume` property is also configurable, which defines how to mount the data folder volume used within the code-maat docker container. **code-forensics** by default will mount the current working directory as a volume into the container, so that it can resolve the log file path to be passed to the code-maat command relative to such location. However, **if the configured _tempDir_ references a path location outside the directory you run code-forensics from**, you should explicitly set the volume property to point to a directory that includes such folder.
+- An optional `volume` property is also configurable, which defines how to mount the data folder volume used within the code-maat docker container. **code-forensics** by default will mount the current working directory as a volume into the container, so that it can resolve the log file path to be passed to the code-maat command relative to such location. However, **if the configured _tempDir_ references a path location outside the directory you run code-forensics from**, you should explicitly set the volume property to point at a directory that includes such folder.
 
 ##### example setup: use a pre-built Code Maat docker image with custom volume mapping
 
