@@ -12,6 +12,7 @@ The table below describes all the possible parameters. The following sections pr
 | **minWordCount** | 5 | commit analysis |
 | **maxCoupledFiles** | 5 | developer coupling analysis |
 | **taskName** | undefined | help task |
+| **updateLogs** | false | vcs log tasks |
 
 #### Command line parameters vs default configured parameters
 Each parameter can be passed through the command line, prefixed by "--".
@@ -48,7 +49,20 @@ Most analyses work on version control information, and we can change the portion
 
 Since both parameters default to the current date, it is common to only have to define the start date of the analysis.
 
-#### Time periods
+### VCS Log files
+**code-forensics** keeps any generated log files and attempts to re-use them across multiple analysis runs for the same given period of time. However if/when the [repository configuration](Configuration#Repository) is modified it is recommended to re-generate the log files as their content could be incorrect.
+
+Setting the `--updateLogs` flag on the command line will force the update of the log files required by the analysis being run, e.g.:
+```
+$ gulp system-evolution-analysis --updateLogs --timeSplit 1m ...
+```
+
+A more explicit method is by invoking directly the **clear-logs** task, which will delete _all the `.log` files_:
+  ```
+  $ gulp clear-logs
+  ```
+
+### Time periods
 Some analysis allow you to optionally aggregate/capture the results in separate time periods across the same overall interval.
 
 - **timeSplit**: defines the logic to split the time interval. Possible values are:

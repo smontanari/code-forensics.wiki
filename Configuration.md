@@ -69,7 +69,6 @@ require('code-forensics').configure(
 );
 ```
 
-
 ### Languages
 The languages option instructs **code-forensics** to detect files written in a particular programming language. This can be used to perform cyclomatic complexity analysis using appropriate tools for each specific language.
 

@@ -25,7 +25,7 @@ The diagram belows attempts to visualise how the data is processed and transform
 Below are described three common categories of issues that can arise.
 
 ### Issues when generating log files
-The `vcs-log-dump` task consists of two steps:
+The _log dump task_ consists of two steps:
 1. Log fetching: execute the vcs command to list the revisions falling into the given date range.
 2. Log normalisation: filter out the file paths corresponding to each revisions according to the _repository_ settings (i.e. `rootPath` `includePaths` and `excludePaths` parameters). If at the end of this step no actual file paths are included in the log files the program stops with an error, because there is no relevant data for the analysis.
 
@@ -58,7 +58,7 @@ Inspect the content of such files.
 
 #### Log files caching
 Another possible cause of incorrect or incomplete log data generation is the modification of repository paths configuration in between analysis runs. **code-forensics** does not attemt to generate a log file for a given period of time if such file already exists. However if the repository configuration paths have changed since the last log task execution there is a good chance the log files contains incorrect or incomplete data.
-- **Clear all the log files whenever you update the repository configuration paths**
+- **Make sure you [re-generate the log files](Tasks-parameters#vcs-log-files) whenever you update the repository configuration paths**.
 
 ### Issues when generating diagram data files
 The diagram data files are located under the configured [outputDir](Configuration#Working-directories), inside a folder named after a randomly generated `reportId`, which you can identify from the url used to access the diagram visualisation, e.g. `http://localhost:3000/index.html?reportId=<random id>`.
