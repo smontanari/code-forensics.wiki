@@ -57,7 +57,7 @@ Setting the `--updateLogs` flag on the command line will force the update of the
 $ gulp system-evolution-analysis --updateLogs --timeSplit 1m ...
 ```
 
-A more explicit method is by invoking directly the **clear-logs** task, which will delete _all the `.log` files_:
+An alternative, more explicit method, is the execution of the **clear-logs** task, which will delete all the `.log` files:
   ```
   $ gulp clear-logs
   ```
