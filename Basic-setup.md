@@ -43,4 +43,4 @@ require('code-forensics').configure(
 );
 ```
 
- [Configuration](Configuration) and [Task parameters](Task-parameters) describe in details all available configuration options or parameters.
+ [Configuration](Configuration) and [Tasks parameters](Tasks-parameters) describe in details all available configuration options or parameters.
